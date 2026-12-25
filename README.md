@@ -164,6 +164,18 @@ See [`docs/database-schema.md`](docs/database-schema.md) for the column-level sc
 | `npm run db:test` | Run the read-only PostgreSQL connectivity check |
 | `npm run db:migrate` | Apply pending SQL migrations |
 | `npm run db:rollback -- N` | Roll back the newest `N` applied migrations (default `1` when omitted) |
+## Test accounts
+
+For local API testing, create separate customer, restaurant, and rider accounts using `POST /api/auth/register`.
+
+Example test roles:
+- Customer: `customer`
+- Restaurant: `restaurant`
+- Rider: `rider`
+
+Use `POST /api/auth/login` to obtain a bearer token for each account. Add the token to protected requests using `Authorization: Bearer <token>`.
+
+Test accounts are created in the configured database. Use your own test email addresses and passwords; never publish real credentials, JWT tokens, or production account details in this repository.
 
 ## API
 
@@ -213,8 +225,34 @@ Tomato-Live/
 ├── .gitignore
 ├── package.json
 └── README.md
-```
+## Feature status
 
+| Feature | Status |
+|---|---|
+| Authentication and role-based access | Implemented |
+| Restaurant and menu management | Implemented |
+| Idempotent order creation | Implemented |
+| Payment webhook signature verification | Implemented |
+| Order status management | Implemented |
+| Rider location updates | Implemented |
+| Automated rider dispatch and expiring offers | Implemented; live end-to-end acceptance still needs verification |
+| Live order tracking using SSE | Implemented; live client connection testing pending |
+| AI-powered customer support | Implemented with persisted-data fallback; external Gemini integration requires configuration |
+| PostgreSQL migrations | Implemented |
+| Automated test suite | 20 tests passed locally |
+
+Feature status describes implementation and test coverage; it does not imply every production workflow has been independently verified.
+
+```
+## AI usage log
+
+AI assistance was used during development for:
+- Discussing backend architecture and implementation approaches.
+- Reviewing code structure and troubleshooting development and deployment errors.
+- Improving API validation, error handling, and test coverage.
+- Reviewing README content and technical documentation.
+
+All suggested changes were reviewed and tested during development. The developer remains responsible for the implementation, understanding the code, and verifying the application behavior.
 ## Current scope
 
 - The Express app is separated from the server bootstrap; rejected async route promises go to the centralized error handler.
